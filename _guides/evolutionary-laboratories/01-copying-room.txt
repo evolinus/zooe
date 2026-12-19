@@ -45,7 +45,7 @@ set: 3 lineages. Mutation size **1**, then Mutation size **5**.
 predict: Write down roughly how different the three lineages will be after 100 copies at each setting. Will size 5 give five times the divergence of size 1?
 run: Run at size 1, then at size 5. Use the History Scrubber to compare both runs at generation 25.
 look: Δ from origin on each card, and the pairwise divergence.
-explain: Larger errors produce faster divergence — but did divergence keep climbing steadily, or did it start to level off at size 5? Note what you saw; step 7 explains it.
+explain: Larger errors produce faster divergence — but did divergence keep climbing, or did it start to level off at size 5? Did it ever fall back for a generation or two? Note what you saw; step 7 explains it.
 
 # step core 8 | The whole cloud of possibilities
 set: Lineages in parallel: **50**. Mutation size 3.

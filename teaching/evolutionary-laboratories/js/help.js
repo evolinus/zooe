@@ -33,8 +33,10 @@
     glosGene: {
       title: 'Gene',
       body: `
-        <p>A stretch of DNA that does a job — typically the instructions for building one
-        protein. A gene is the <em>unit</em>; where it sits on the chromosome is its
+        <p>A stretch of DNA that is copied into a working product — most often the instructions
+        for building one protein, but for some genes an RNA that does its work without ever being
+        translated, such as the RNAs that make up the ribosome. "Working" describes what the product
+        is for, not what we know about it: the function of many genes is still unknown. A gene is the <em>unit</em>; where it sits on the chromosome is its
         <strong>locus</strong>, and the alternative versions it comes in are its
         <strong>alleles</strong>.</p>
         <p>These three words are easy to confuse, so it is worth fixing them now:</p>
@@ -84,7 +86,7 @@
         <p>What the simulations actually track is the <strong>allele frequency</strong> —
         the proportion of all copies in the population that are <var>A</var>₁, written <var>p</var>. Almost
         everything else follows from it: the Hardy–Weinberg Room shows that under random
-        mating <var>p</var> alone fixes all three genotype frequencies.</p>`
+        mating <var>p</var> alone sets the expected frequencies of all three genotypes.</p>`
     },
 
     glosSelection: {
@@ -138,8 +140,9 @@
         it gene flow rather than tourism: a migrant that leaves no offspring has moved a body, not an allele.</p>
         <p>It is the fourth of the forces that change an allele frequency, beside
         <span class="gloss" data-help="glosSelection">selection</span>, <span class="gloss" data-help="glosDrift">drift</span>
-        and <span class="gloss" data-help="glosMutation">mutation</span> — and the only one that acts <em>between</em>
-        populations rather than inside one. On its own it has no randomness and no direction of its own: it simply
+        and <span class="gloss" data-help="glosMutation">mutation</span> — and the one that carries alleles <em>between</em>
+        populations. It does not stand outside them, though: every migrant that breeds changes the allele frequencies of
+        the population it arrives in. On its own it has no randomness and no direction of its own: it simply
         moves each population towards the others, and stops mattering the moment they match.</p>
         <p><strong>Very little of it goes a long way.</strong> What governs how different two populations can become is
         <var>Nm</var> — the <em>number</em> of migrants a generation, not the fraction of the population they make up —
@@ -151,9 +154,12 @@
     glosPopulation: {
       title: 'Population',
       body: `
-        <p>A group of individuals that interbreed — and the level at which evolution actually happens. An individual does
+        <p>A group of individuals that interbreed — and the level at which evolutionary change is measured. An individual does
         not evolve; its genotype is fixed at conception. What evolves is the <em>frequency</em> of each allele across the
         group.</p>
+        <p>That does not mean selection acts on the population as a whole. It works through differences in survival and
+        reproduction among the <em>individuals</em> in it; the population's allele frequencies are where those differences
+        add up, generation after generation.</p>
         <p><var>N</var> is the number of individuals, and it governs how strong <span class="gloss" data-help="glosDrift">drift</span>
         is: the sampling noise per generation goes as 1/<var>N</var>, so small populations wander and large ones barely
         move.</p>
@@ -226,8 +232,8 @@
         <var>A</var>₁<var>A</var>₂, the <em>heterozygote</em>.</p>
         <p>Genotype is what an individual <em>is</em>; allele frequency is what the
         <span class="gloss" data-help="glosPopulation">population</span> is. The Hardy–Weinberg Room is about the link
-        between the two: under random mating the allele frequency fixes all three genotype frequencies, which is why the
-        simulations can track alleles and read the genotypes off.</p>
+        between the two: under random mating the allele frequency sets the expected frequencies of all three genotypes, which is why the
+        simulations can track alleles and pair them to make the genotypes.</p>
         <p>It matters because selection acts on individuals, and so on genotypes — which is what makes dominance
         meaningful.</p>`
     },
@@ -1913,7 +1919,11 @@
         more specific, because a new mutation always starts in <strong>exactly one
         individual</strong>: <var>N</var> sets the frequency the mutation begins at, which is
         <code>1/<var>N</var></code>.</p>
-        <p>And that same number is the mutation's chance of ever taking over. A neutral
+        <p>Here <var>N</var> counts <strong>gene copies</strong>. The room is haploid, so
+        each individual carries one copy and the two counts are the same; in a diploid population
+        of <var>N</var> individuals there are 2<var>N</var> copies, and a new mutation starts at
+        <code>1/(2<var>N</var>)</code>. Whenever you meet the formula, check which <var>N</var> it means.</p>
+        <p>And that starting frequency is the mutation's chance of ever taking over. A neutral
         mutation is fixed with probability <code>1/<var>N</var></code> — no calculation needed to
         see why: every one of the <var>N</var> gene copies present today is equally likely to
         be the one whose descendants eventually replace all the others, and the mutant
@@ -1952,10 +1962,17 @@
         The reason is simple arithmetic. Every asexual individual reproduces on its own, so the
         population doubles. It takes <em>two</em> sexual individuals to produce the same two
         offspring, so the population merely replaces itself.</p>
+        <p><strong>That arithmetic is an assumption, not a finding.</strong> The room gives each asexual
+        individual and each sexual pair two offspring, and the gap follows from that choice. It holds
+        when asexual and sexual females are equally fecund, when half of the sexual offspring are males
+        who bear no young, and when those males contribute nothing but genes. Relax any of them and the
+        cost changes: paternal care shrinks it, and where there are no separate males — hermaphrodites,
+        or microbes whose gametes are all alike — the cost of males becomes something smaller or of a
+        different kind.</p>
         <p>Put per individual: a sexual parent leaves <strong>half</strong> the descendants an asexual
         one does, every generation. Halving compounds — 2×, 4×, 8× — which is why the gap widens
         so fast on screen.</p>
-        <p>In species with separate sexes the cost has a sharper name: <strong>the cost of males</strong>.
+        <p>In species with separate sexes, under those assumptions, the cost has a sharper name: <strong>the cost of males</strong>.
         An asexual female produces only daughters, all of whom bear young. A sexual female spends
         half her reproductive output on sons, who bear none. John Maynard Smith made this the central
         puzzle of the field in 1978: sex is so expensive that its persistence demands an explanation
@@ -1989,9 +2006,14 @@
         lineage can ever get rid of them.</p>
         <p>In an asexual line, every offspring inherits <strong>all</strong> of its parent's mutations plus
         whatever is new. Suppose the least-mutated individuals — those carrying, say, zero harmful
-        mutations — happen to leave no offspring one generation, through simple bad luck. That class is
-        then gone <em>forever</em>: no one left can produce a descendant with fewer mutations than they
-        themselves carry. The ratchet has clicked one notch, and it cannot turn back.</p>
+        mutations — happen to leave no offspring one generation, through simple bad luck. Without
+        recombination that class is then gone for good: no one left can produce a descendant with fewer
+        mutations than they themselves carry, short of a rare back-mutation. The ratchet has clicked one
+        notch.</p>
+        <p>Notice what the ratchet needs: a population <strong>finite</strong> enough that the best class
+        can be lost by chance. In a large population that class is big and rarely lost, so the ratchet
+        turns slowly, perhaps too slowly to matter. It is a risk that grows as an asexual population
+        shrinks, not an outcome every asexual lineage must meet.</p>
         <p>Sex undoes exactly this. Two parents each carrying different mutations can, by recombination,
         produce an offspring carrying <strong>neither</strong> — the clean genome is reassembled from parts.
         Hermann Muller pointed this out in 1964; the effect bites hardest in small populations and at high
@@ -2083,8 +2105,8 @@
         <p>Two loci are said to be in <strong>linkage equilibrium</strong> when knowing which allele an individual
         carries at the first tells you nothing about the second. Any departure from that is <strong>linkage
         disequilibrium</strong>, and it is measured by <var>D</var>.</p>
-        <p>The contrast with the room next door is the point of this one. A single locus reaches Hardy–Weinberg in
-        <strong>one</strong> generation of random mating, exactly. A <em>pair</em> of loci only ever approaches its
+        <p>The contrast with the room next door is the point of this one. A single locus reaches its Hardy–Weinberg
+        expectations in <strong>one</strong> generation of random mating. A <em>pair</em> of loci only ever approaches its
         equilibrium, one geometric step per generation, and the closer together the two loci sit, the longer the
         journey takes. "Traits are inherited independently" is not an assumption you get for free — it is a result,
         and it comes with a rate.</p>`
@@ -2282,7 +2304,7 @@
         <p><strong><var>p</var> is the frequency of allele <var>A</var>₁</strong> in the gamete pool, from 0 to 1;
         <strong><var>q</var> = 1 − <var>p</var></strong> is the frequency of <var>A</var>₂. Every gamete carries one allele — <var>A</var>₁
         with probability <var>p</var>, <var>A</var>₂ with probability <var>q</var>.</p>
-        <p>Under random mating, <var>p</var> is all you need to know: it fixes the frequency of all three
+        <p>Under random mating, <var>p</var> is all you need to know: it sets the expected frequency of all three
         genotypes at once, <var>A</var>₁<var>A</var>₁ = <var>p</var>², <var>A</var>₁<var>A</var>₂ = 2<var>pq</var>, <var>A</var>₂<var>A</var>₂ = <var>q</var>². Drag it and watch the square and the
         curves respond.</p>
         <p><strong>Why it sometimes goes grey.</strong> While the <em>One generation of random mating</em>
@@ -2352,9 +2374,10 @@
         <p><strong>Heterozygotes peak at <var>p</var> = 0.5</strong>, where 2<var>pq</var> = 0.5, and fall away toward
         either end. Each homozygote curve is a parabola: common when its allele is common, rare
         when its allele is rare.</p>
-        <p>Because these are fixed functions of <var>p</var>, a population's genotype make-up is pinned down
-        the moment you know its allele frequency — nothing else about the previous generation
-        matters.</p>`
+        <p>Because these are fixed functions of <var>p</var>, the genotype make-up to expect after random
+        mating is pinned down the moment you know the allele frequency — nothing else about the
+        previous generation matters. A finite population lands near those proportions, not exactly on
+        them, because each individual is two random draws.</p>`
     },
 
     hwWheel: {
@@ -2405,7 +2428,8 @@
         at random, two per individual. The first few are drawn slowly so you can follow the sampling,
         then it speeds up — the same ramp the Drift Room uses.</p>
         <p>Compare the two generations. The genotype counts in each sit near their H-W expectations, so
-        <strong>the genotypes always track the allele frequency</strong>, whatever it happens to be.</p>
+        <strong>the genotypes track the allele frequency</strong>, whatever it happens to be — near their
+        expectations rather than on them, since every individual is two random draws.</p>
         <p>But G1's <var>f</var>(<var>A</var>₁) is usually not <em>exactly</em> G0's: 2<var>N</var> draws are a finite sample, so the
         frequency wobbles a little each generation. That wobble is <strong>genetic drift</strong> — the
         Drift Room follows it over hundreds of generations.</p>`
@@ -2428,8 +2452,8 @@
         </ul>
         <p><strong>The key move:</strong> move both handles outward by the same amount — more homozygotes,
         fewer heterozygotes — so that the mix changes a great deal while <var>p</var> stays put. The observed bars
-        swing a long way; the expected bars do not move, because <var>p</var> did not move; and the offspring land
-        on the expected ones every time. How the alleles were packaged into the parents is forgotten in a
+        swing a long way; the expected bars do not move, because <var>p</var> did not move; and the offspring scatter
+        around the expected ones every time. How the alleles were packaged into the parents is forgotten in a
         single generation — only their frequency survives. That is precisely why the diploid sims can
         throw the parental genotypes away and re-pair alleles from the allele frequency each
         generation.</p>

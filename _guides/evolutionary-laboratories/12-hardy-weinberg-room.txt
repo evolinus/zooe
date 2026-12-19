@@ -3,7 +3,7 @@ num: 12
 title: The Hardy–Weinberg Room
 kicker: From alleles to genotypes
 part: Part IV — The machinery underneath
-focus: Under random mating one allele frequency fixes all three genotype frequencies in a single generation; drawing real gametes adds drift.
+focus: Under random mating one allele frequency sets the expected frequencies of all three genotypes in a single generation; drawing real gametes scatters the counts around them and adds drift.
 colour: #8B3E62
 before: The Reproduction Room (11) made the gametes this room pairs up.
 
@@ -46,7 +46,7 @@ explain: How could a population with so few heterozygotes produce so many in one
 set: Keep your lop-sided parents. $N$ = **10**, then $N$ = **200**.
 predict: How closely will the offspring match p² : 2pq : q² at each population size?
 run: Press **Mate randomly** five times at each $N$, noting the heterozygote frequency each time.
-explain: The genotypes still follow the allele frequency within a generation. What is causing the misses, and which room is entirely about that?
+explain: p² : 2pq : q² are expected proportions, not guaranteed counts. What is causing the misses, and which room is entirely about that?
 
 # step core 6 | Gamete by gamete
 set: $N$ = 10, any population.

@@ -709,7 +709,7 @@
       `<strong>{p}</strong>. Hardy–Weinberg expects <strong>{eaa} · {eab} · {ebb}</strong> — and their offspring came out at ` +
       `<strong>{caa} · {cab} · {cbb}</strong>. <em>The key move:</em> drag the handles to a very different mix ` +
       `but keep p the same — more {Laa} <em>and</em> more {Lbb}, fewer {Lab} — then mate again. The observed parent bars move a ` +
-      `long way; the expected bars do not move at all, and the offspring follow the expected ones every time. However ` +
+      `long way; the expected bars do not move at all, and the offspring scatter around the expected ones every time — more tightly the larger N is. However ` +
       `the alleles were packaged into the parents, one round of random mating forgets it — only p survives.`,
       { p0aa: c0.AA, p0ab: c0.Aa, p0bb: c0.aa, Laa: L.AA, Lab: L.Aa, Lbb: L.aa,
         p: state.p0.toFixed(3),
@@ -722,9 +722,9 @@
       `G1 was built from <strong>{g} gametes</strong> drawn out of G0's gene pool and paired at random — two ` +
       `per individual, exactly what the diploid Drift and Selection rooms do. G0 had f({a}) = ` +
       `<strong>{p0}</strong> and its offspring came out at <strong>{p1}</strong>: ` +
-      `close, but not identical, because 2<var>N</var> draws are a finite sample — that small wobble <em>is</em> genetic drift, ` +
-      `which the next room follows over many generations. The genotypes, meanwhile, land on p², 2pq and q² whatever the ` +
-      `parents looked like: genotype frequency simply follows allele frequency.`,
+      `not identical, and at small <var>N</var> not always close, because 2<var>N</var> draws are a finite sample — that wobble <em>is</em> genetic drift, ` +
+      `which the next room follows over many generations. The genotypes, meanwhile, scatter around p², 2pq and q² whatever the ` +
+      `parents looked like: under random mating, the expected genotype frequencies follow from the allele frequency alone.`,
       { g: 2 * state.N, a: L.A, p0: state.p0.toFixed(3), p1: state.p1.toFixed(3) }));
 
   // ---- wiring ---------------------------------------------------------------

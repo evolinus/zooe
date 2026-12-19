@@ -14,7 +14,7 @@ Two founders reproduce side by side for four generations. On the left, every ind
 - Describe how asexual and sexual reproduction make the next generation.
 - Predict head counts and numbers of distinct genotypes on each side.
 - Identify a crossover and explain how recombination creates new combinations.
-- State the two-fold cost of sex and the advantage it buys.
+- State the two-fold cost of sex, the assumptions it rests on, and the advantage it buys.
 
 # objectives ext
 - Calculate how the cost of sex compounds over generations.
@@ -68,7 +68,7 @@ predict: The only mates available are siblings. Using $H_t$ = ½$H$<sub>$t$−1<
 explain: What does this inbreeding do to the variety a sexual line can generate over many generations? Why does the room say its sexual panel *understates* what sex does in a real population?
 
 # questions
-- [core] Why is the two-fold cost of sex sometimes called the "cost of males"?
+- [core] Why is the two-fold cost of sex sometimes called the "cost of males"? Which assumptions have to hold for the cost to be exactly two-fold?
 - [core] A disease that kills one genotype arrives at generation 4. What happens to each side?
 - [core] Bdelloid rotifers have reproduced asexually for millions of years. Why is that considered a puzzle?
 - [ext] Explain Muller's ratchet and why it bites hardest in small asexual populations.
