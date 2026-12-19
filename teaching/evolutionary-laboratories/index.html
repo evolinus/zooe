@@ -2607,14 +2607,14 @@
         <p>These twenty-one come up again and again. Each is underlined wherever it first appears — click it, anywhere in the tool, for a short explanation. They are gathered here too:</p>
         <ul>
           <li><span class="gloss" data-help="glosChromosome">Chromosome</span> — a long molecule of DNA carrying many genes in a fixed order.</li>
-          <li><span class="gloss" data-help="glosGene">Gene</span> — a stretch of DNA that does a job; the unit itself.</li>
+          <li><span class="gloss" data-help="glosGene">Gene</span> — a stretch of DNA that is copied into a working product, usually a protein but sometimes an RNA; the unit itself.</li>
           <li><span class="gloss" data-help="glosLocus">Locus</span> (plural <em>loci</em>) — a position in the genome, its address: any place where a mutation of any kind can give rise to an alternative allele. It may hold a gene, but just as often non-coding DNA, a repetitive sequence or a genetic marker.</li>
           <li><span class="gloss" data-help="glosAllele">Allele</span> — one of the alternative versions that can sit at a locus. Written <var>A</var>₁ and <var>A</var>₂ throughout, and wherever a room says <var>p</var> it means the frequency of <var>A</var>₁.</li>
-          <li><span class="gloss" data-help="glosSelection">Selection</span> — some alleles leave more descendants, consistently, because of what they do.</li>
+          <li><span class="gloss" data-help="glosSelection">Selection</span> — an allele rises in frequency because the individuals carrying it survive or reproduce better, on average, in that environment.</li>
           <li><span class="gloss" data-help="glosDrift">Drift</span> — allele frequencies changing by pure chance, strongest in small populations.</li>
           <li><span class="gloss" data-help="glosMutation">Mutation</span> — a copying error in DNA — the only source of genuinely new alleles.</li>
-          <li><span class="gloss" data-help="glosMigration">Migration</span> (or <em>gene flow</em>) — individuals moving between populations and breeding there; the one force that acts between populations rather than within one.</li>
-          <li><span class="gloss" data-help="glosPopulation">Population</span> — a group that interbreeds; the level at which evolution actually happens.</li>
+          <li><span class="gloss" data-help="glosMigration">Migration</span> (or <em>gene flow</em>) — individuals moving between populations and breeding there. It carries alleles from one population to another, and so can change the allele frequencies of the population that receives them.</li>
+          <li><span class="gloss" data-help="glosPopulation">Population</span> — a group that interbreeds. Evolution is a change in its allele frequencies over generations; selection works through differences in survival and reproduction among the individuals in it.</li>
           <li><span class="gloss" data-help="glosGeneration">Generation</span> — one complete round of reproduction, and the unit evolutionary time is measured in.</li>
           <li><span class="gloss" data-help="glosNeutral">Neutral</span> — having no effect on fitness, so drift alone decides its fate.</li>
           <li><span class="gloss" data-help="glosHabitat">Habitat</span> — the surroundings that decide which variants do well — fitness is always fitness somewhere.</li>
@@ -2833,7 +2833,7 @@
 
     <div class="room-payoff">
       <h2>What to notice</h2>
-      <p>There is no selection here and no goal — yet the shapes still change, and they change in <em>different directions</em>. The divergence readout (Δ) climbs steadily. This is the base fact all the other rooms build on: copying is imperfect, it introduces mutations, which are not bad or good <em>per se</em>.</p>
+      <p>There is no selection here and no goal — yet the shapes still change, and they change in <em>different directions</em>. The divergence readouts (Δ) tend to grow — not at every generation, since a random error can just as well carry a shape back towards its relative, and more slowly late in a run, when traits press against the edges of their range — but on average, lineages copied without a goal move apart. This is the base fact all the other rooms build on: copying is imperfect, it introduces mutations, which are not bad or good <em>per se</em>.</p>
       <p><strong>Where this goes next.</strong> The <button type="button" class="room-link" onclick="switchTab('branching');">Branching Room</button> lets these lineages split, which is how one species becomes several. The <button type="button" class="room-link" onclick="switchTab('fate');">Fate Room</button> picks a single one of these copying errors and follows it, in a whole population, to the end — and the <button type="button" class="room-link" onclick="switchTab('mutation');">Mutation Room</button> zooms in on where such an error comes from in the first place.</p>
     </div>
     <div class="room-discuss">
@@ -3105,7 +3105,7 @@
     <div class="room-payoff">
       <h2>What to notice</h2>
       <p>Nothing in this room favours the mutation or works against it, and yet the two populations end in opposite places. The mutation is not lost because it was bad, and it does not take over because it was good — the difference is entirely chance, acting through who happened to leave offspring.</p>
-      <p>The tally is the part worth remembering. A brand-new <span class="gloss" data-help="glosNeutral">neutral</span> mutation survives with probability 1/<var>N</var>, so in a population of 20 it is lost about 19 times out of 20. Almost everything mutation produces disappears within a few generations, which is why the losing population finishes almost immediately while the winning one grinds on for roughly 2<var>N</var> generations.</p>
+      <p>The tally is the part worth remembering. A brand-new <span class="gloss" data-help="glosNeutral">neutral</span> mutation survives with probability 1/<var>N</var>, so in a population of 20 it is lost about 19 times out of 20. That <var>N</var> counts <em>gene copies</em>: this room is haploid, so individuals and copies are the same thing. In a diploid population of <var>N</var> individuals there are 2<var>N</var> copies, and a new mutation starts at — and fixes with probability — 1/(2<var>N</var>). Before carrying the formula anywhere, check what its <var>N</var> is counting. Almost everything mutation produces disappears within a few generations, which is why the losing population finishes almost immediately while the winning one grinds on for roughly 2<var>N</var> generations.</p>
       <p><strong>Where this goes next.</strong> The <button type="button" class="room-link" onclick="switchTab('drifting');">Drift Room</button> is this same process, named and measured: it starts from a frequency you choose rather than from 1/<var>N</var>, and shows how population size governs the whole thing. The <button type="button" class="room-link" onclick="switchTab('selection');">Selection Room</button> then gives the mutation an advantage and asks how much difference that makes — the answer, at small <var>N</var>, is less than you would expect. The <button type="button" class="room-link" onclick="switchTab('mutation');">Mutation Room</button> comes at it from the other end: not what happens to a mutation, but which mutations happen in the first place.</p>
     </div>
     <div class="room-discuss">
@@ -4691,6 +4691,7 @@
       <h2>Start here</h2>
       <p>The rooms so far copied a shape, or tracked an allele, without ever asking how a generation is actually made. This one does — and asks what difference it makes that most organisms need two parents.</p>
       <p><strong>What it shows.</strong> The same two founders reproduce in two different ways, side by side for four <span class="gloss" data-help="glosGeneration">generations</span>. On the left, <em>asexually</em>: every individual makes two exact clones of itself, so the <span class="gloss" data-help="glosPopulation">population</span> doubles — 2 → 4 → 8 → 16. Copying errors are switched off in this room — the Copying Room showed that copying is never really exact — so that the <em>only</em> difference between the two sides is how the genes are combined. On the right, <em>sexually</em>: the two parents make two offspring, each carrying one recombined copy from each parent, so the population only replaces itself. Both panels report their head count <em>and</em> their number of genetically distinct individuals.</p>
+      <p><strong>What is held equal — read this before the numbers.</strong> The gap in head count is written into the rules, not discovered by the run: each asexual individual makes two offspring, and a sexual <em>pair</em> makes two between them. That is one version of the <strong>two-fold cost of sex</strong>, often called the <em>cost of males</em>: it assumes an asexual female and a sexual female lay the same number of eggs, and that the father contributes genes and nothing else.<button class="help-btn" data-help="twofold"></button> Change what is held equal and the cost changes with it — fathers who help raise young make it smaller, and in hermaphrodites or species without separate sexes it is smaller still or takes another form. The room fixes those terms so that the comparison it is really about, <em>variety</em>, is clean.</p>
       <p class="try-head"><span class="try-label">Try this.</span></p>
       <ol class="try-steps">
         <li>Press <em>Auto-play</em> and watch the two panels to the end.</li>
@@ -4761,8 +4762,8 @@
         <h3>Disadvantages</h3>
         <ul>
           <li><strong>No variety.</strong> Every offspring is a clone, so the whole line is genetically identical.</li>
-          <li><strong>Shared weakness.</strong> A disease or change that harms one can wipe out them all.</li>
-          <li><strong>Mutations pile up</strong> over generations with no way to shed them (Muller's ratchet).<button class="help-btn" data-help="ratchet"></button></li>
+          <li><strong>Shared weakness.</strong> Every copy of a clone shares its susceptibilities, so a disease that harms one genotype harms all of its copies. How badly the population suffers depends on how much variation in resistance it holds — and the asexual side here has only the two genotypes it started with.</li>
+          <li><strong>Harmful mutations can pile up.</strong> In a finite population without recombination, the least-burdened genotype can be lost by chance and cannot be rebuilt (Muller's ratchet). How fast that happens depends on population size and mutation rate; it is a risk, not a fate.<button class="help-btn" data-help="ratchet"></button></li>
           <li>The two lines <strong>never mix</strong> — a useful <span class="gloss" data-help="glosAllele">allele</span> in one can never be combined with a useful allele in the other.<button class="help-btn" data-help="hillRobertson"></button></li>
         </ul>
       </section>
@@ -4778,8 +4779,8 @@
         </ul>
         <h3>Disadvantages</h3>
         <ul>
-          <li><strong>Slow.</strong> A pair produces only two offspring, so the population exactly replaces itself — half the
-            descendants the same two individuals would have left asexually (the <strong>two-fold cost of sex</strong>).<button class="help-btn" data-help="twofold"></button></li>
+          <li><strong>Slow, under this room's rules.</strong> A pair produces only two offspring, so the population exactly replaces itself — half the
+            descendants the same two individuals would have left asexually (the <strong>two-fold cost of sex</strong>, as this model sets it).<button class="help-btn" data-help="twofold"></button></li>
           <li><strong>A mate is required</strong> — costing time, energy, and risk.</li>
           <li>Each parent passes on <strong>only one of its two copies</strong> of every gene, so half of its genetic material is left out of each offspring.<button class="help-btn" data-help="homologues"></button></li>
         </ul>
@@ -4790,7 +4791,7 @@
       <h2>The trade-off in one line</h2>
       <p>
         Both panels started from the same two individuals. After four generations the asexual panel holds <strong>16</strong>
-        and the sexual panel just <strong>2</strong> — an eight-fold gap. That is the <strong>cost of sex</strong> compounding:
+        and the sexual panel just <strong>2</strong> — an eight-fold gap. That is the <strong>cost of sex</strong>, as the rules set it, compounding:
         an asexual line doubles every generation, while a sexual pair only replaces itself. In return, sex buys the
         <strong>genetic variety</strong> you can see building up on the right.
       </p>
@@ -4816,7 +4817,7 @@
       <ul>
         <li><strong>No selection and no mutation.</strong> Nothing here is favoured and nothing new arises — the only thing being compared is how much variety each way of reproducing can <em>make</em> from what is already present.</li>
         <li><strong>Four generations, and two founders.</strong> A short run, chosen so that every genotype can be shown; nothing is drifting to fixation in that time.</li>
-        <li><strong>The two-fold cost is paid in full.</strong> The sexual panel assumes males contribute genes and nothing else — no care, no provisioning, no help of any kind. Where males do contribute, the cost is smaller than the one drawn here.</li>
+        <li><strong>The two-fold cost is paid in full.</strong> Each asexual individual and each sexual pair are given the same two offspring, which amounts to assuming that asexual and sexual females are equally fecund and that males contribute genes and nothing else — no care, no provisioning, no help of any kind. Where males do contribute, or the sexes are not separate, the cost is smaller than the one drawn here. The head-count gap is this assumption carried forward, not a measured growth rate.</li>
         <li><strong>One crossover per meiosis, at a drawn position.</strong> Real meiosis has several, and where they fall is not uniform. <span class="lifted">Recombination as a rate is the <button type="button" class="room-link" onclick="switchTab('linkage');">Linkage Room</button>.</span></li>
       </ul>
     </div>
@@ -4857,7 +4858,7 @@
     <header class="masthead">
       <div>
         <h1>The Hardy–Weinberg Room</h1>
-        <p class="sub"><span class="sub-label">From alleles to genotypes</span> – One <span class="gloss" data-help="glosAllele">allele</span> frequency fixes all three genotype frequencies.</p>
+        <p class="sub"><span class="sub-label">From alleles to genotypes</span> – Under random mating, one <span class="gloss" data-help="glosAllele">allele</span> frequency sets the expected frequencies of all three genotypes.</p>
       </div>
       <div class="masthead-brand">
         <a class="brand-link" href="https://evolinus.github.io/zooe/" target="_blank" rel="noopener">
@@ -4990,7 +4991,7 @@
       <h2>What this model assumes</h2>
       <ul>
         <li><strong>These are the theorem's own assumptions, and here they are the subject rather than a simplification.</strong> Random mating, no selection, no mutation, no migration, and no drift.</li>
-        <li><strong>An infinitely large population — and this room breaks that one on purpose.</strong> "No drift" means a population large enough that a generation is a perfect draw. The panel here instead draws a real 2<var>N</var> gametes, so with <var>N</var> small the offspring miss the p²:2pq:q² proportions by a little, and the allele frequency shifts a little too. That gap is <span class="gloss" data-help="glosDrift">drift</span>, and watching it appear as you lower <var>N</var> is the point: within any one generation the genotypes still follow the allele frequency exactly, which is what the theorem promises — what it cannot promise is that the allele frequency stays put. The <button type="button" class="room-link" onclick="switchTab('drifting');">Drift Room</button> is that second half on its own.</li>
+        <li><strong>An infinitely large population — and this room breaks that one on purpose.</strong> "No drift" means a population large enough that a generation is a perfect draw. The panel here instead draws a real 2<var>N</var> gametes, so with <var>N</var> small the offspring miss the p²:2pq:q² proportions by a little, and the allele frequency shifts a little too. That gap is <span class="gloss" data-help="glosDrift">drift</span>, and watching it appear as you lower <var>N</var> is the point. The theorem promises <em>expected</em> proportions, not exact counts: a finite sample of gametes scatters the offspring around p²:2pq:q², and the same sampling nudges the allele frequency itself — the one thing the theorem cannot hold still. The <button type="button" class="room-link" onclick="switchTab('drifting');">Drift Room</button> is that second half on its own.</li>
         <li><strong>One locus, two alleles, autosomal, in a diploid with discrete generations.</strong> Sex-linked loci, more than two alleles and overlapping generations all change the proportions.</li>
         <li><strong>"Random mating" means random with respect to this locus.</strong> A population can be choosy about everything else and still satisfy it.</li>
       </ul>
@@ -4998,8 +4999,8 @@
 
     <div class="room-payoff">
       <h2>What to notice</h2>
-      <p>Genotype frequencies are completely fixed by the allele frequency, and <span class="gloss" data-help="glosZygosity">heterozygotes</span> are most common at <var>p</var> = 0.5. Any starting mix reaches <em>expected</em> genotype frequencies of <var>p</var>²:2<var>pq</var>:<var>q</var>² after a single generation of random mating, and stays there. Exactly so only in an infinite population: draw a real 2<var>N</var> gametes, as this room does, and the realised counts fluctuate around those expectations — which is the gap between the <em>Expected</em> and <em>After one random mating</em> histograms, and the whole of what drift is. That is exactly why the diploid Drift and Selection rooms can draw 2<var>N</var> alleles and pair them: the genotypes follow automatically, so only the allele frequency has to be tracked.</p>
-      <p><strong>Where this connects.</strong> This is the licence the earlier rooms were using: because genotype frequency follows from allele frequency, the <button type="button" class="room-link" onclick="switchTab('drifting');">Drift Room</button> and the <button type="button" class="room-link" onclick="switchTab('selection');">Selection Room</button> could track the allele frequency alone and pair gametes as they went — which is what their Diploid setting quietly relies on. The <button type="button" class="room-link" onclick="switchTab('linkage');">Linkage Room</button> shows where this convenient one-locus picture breaks down.</p>
+      <p>Under random mating the <em>expected</em> genotype frequencies are set by the allele frequency alone, and <span class="gloss" data-help="glosZygosity">heterozygotes</span> are expected to be most common at <var>p</var> = 0.5. Any starting mix reaches <em>expected</em> genotype frequencies of <var>p</var>²:2<var>pq</var>:<var>q</var>² after a single generation of random mating, and stays there. Exactly so only in an infinite population: draw a real 2<var>N</var> gametes, as this room does, and the realised counts fluctuate around those expectations — which is the gap between the <em>Expected</em> and <em>After one random mating</em> histograms, and the whole of what drift is. That is why the diploid Drift and Selection rooms can draw 2<var>N</var> alleles and pair them: pairing drawn alleles at random <em>is</em> random mating, so the genotypes come out around their expected proportions, with the same sampling scatter a real population would show, and only the allele frequency has to be tracked.</p>
+      <p><strong>Where this connects.</strong> This is the licence the earlier rooms were using: because under random mating the expected genotype frequencies follow from the allele frequency, the <button type="button" class="room-link" onclick="switchTab('drifting');">Drift Room</button> and the <button type="button" class="room-link" onclick="switchTab('selection');">Selection Room</button> could track the allele frequency alone and pair gametes as they went — which is what their Diploid setting quietly relies on. The <button type="button" class="room-link" onclick="switchTab('linkage');">Linkage Room</button> shows where this convenient one-locus picture breaks down.</p>
     </div>
     <div class="room-discuss">
       <h2>Questions to discuss</h2>
@@ -5241,27 +5242,27 @@
     </div>
   </div>
 
-<script src="js/i18n.js?v=1794300669475"></script>
-  <script src="js/nav.js?v=1794300669475"></script>
-  <script src="js/sound.js?v=1794300669475"></script>
-  <script src="js/help.js?v=1794300669475"></script>
-  <script src="js/shapes-engine.js?v=1794300669475"></script>
-  <script src="js/canvas-utils.js?v=1794300669475"></script>
-  <script src="js/phylo.js?v=1794300669475"></script>
-  <script src="js/copying-room.js?v=1794300669475"></script>
-  <script src="js/branching-room.js?v=1794300669475"></script>
-  <script src="js/fate-room.js?v=1794300669475"></script>
-  <script src="js/sex-asex-room.js?v=1794300669475"></script>
-  <script src="js/hardy-weinberg-room.js?v=1794300669475"></script>
-  <script src="js/linkage-room.js?v=1794300669475"></script>
-  <script src="js/wright-fisher-core.js?v=1794300669475"></script>
-  <script src="js/drift-room.js?v=1794300669475"></script>
-  <script src="js/effective-size-room.js?v=1794300669475"></script>
-  <script src="js/selection-room.js?v=1794300669475"></script>
-  <script src="js/mutation-room.js?v=1794300669475"></script>
-  <script src="js/migration-room.js?v=1794300669475"></script>
-  <script src="js/adaptation-room.js?v=1794300669475"></script>
-  <script src="js/speciation-room.js?v=1794300669475"></script>
-  <script src="js/consent.js?v=1794300669475"></script>
+<script src="js/i18n.js?v=1797691770542"></script>
+  <script src="js/nav.js?v=1797691770542"></script>
+  <script src="js/sound.js?v=1797691770542"></script>
+  <script src="js/help.js?v=1797691770542"></script>
+  <script src="js/shapes-engine.js?v=1797691770542"></script>
+  <script src="js/canvas-utils.js?v=1797691770542"></script>
+  <script src="js/phylo.js?v=1797691770542"></script>
+  <script src="js/copying-room.js?v=1797691770542"></script>
+  <script src="js/branching-room.js?v=1797691770542"></script>
+  <script src="js/fate-room.js?v=1797691770542"></script>
+  <script src="js/sex-asex-room.js?v=1797691770542"></script>
+  <script src="js/hardy-weinberg-room.js?v=1797691770542"></script>
+  <script src="js/linkage-room.js?v=1797691770542"></script>
+  <script src="js/wright-fisher-core.js?v=1797691770542"></script>
+  <script src="js/drift-room.js?v=1797691770542"></script>
+  <script src="js/effective-size-room.js?v=1797691770542"></script>
+  <script src="js/selection-room.js?v=1797691770542"></script>
+  <script src="js/mutation-room.js?v=1797691770542"></script>
+  <script src="js/migration-room.js?v=1797691770542"></script>
+  <script src="js/adaptation-room.js?v=1797691770542"></script>
+  <script src="js/speciation-room.js?v=1797691770542"></script>
+  <script src="js/consent.js?v=1797691770542"></script>
 </body>
 </html>
