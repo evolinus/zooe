@@ -79,7 +79,7 @@ explain: Why are large neutral cycles dangerous for a real population? What does
 
 # check
 - **Step 1.** The cycles stay the same size; each starting point has its own orbit. Real populations are constantly perturbed, so this would make their cycles wander without limit.
-- **Step 2.** Prey peak first; predators peak about a quarter of a cycle later. Prey grow while predators are few; predators then build up, eat the prey down, and starve.
+- **Step 2.** Prey peak first; predators peak later — about a quarter of a cycle in the classic model with small swings, less on a wide orbit. Prey grow while predators are few; predators then build up, eat the prey down, and starve.
 - **Step 3.** Every start spirals into the same equilibrium: prey self-limitation damps the oscillation.
 - **Step 4.** At $K$ = 400 the system settles into a limit cycle; lowering $K$ below about 340 brings it back to a stable equilibrium. Enrichment destabilises.
 - **Step 5.** Prey $r$ and $K$ move only $P$*; predator parameters move $N$*. With handling, $N$* = 0.3/(0.02 × (0.4 − 0.06)) ≈ 44.

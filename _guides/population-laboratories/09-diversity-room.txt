@@ -83,7 +83,7 @@ explain: The room says diversity depends on how large and how connected a place 
 # check
 - **Step 1.** Even: all three equal 8. One dominant: richness 8, Shannon's about 2.9, Simpson's about 1.8 — Simpson's falls furthest because it is set by the commonest species.
 - **Step 2.** Richness rises by a whole species; Shannon's by about 0.2; Simpson's barely moves (about 0.05). Dragged up to 20 individuals the new species counts for more in both (about +0.8 and +0.5). Richness suits rare-species reporting; Simpson's describes the common core.
-- **Step 3.** A sample of 20 usually finds 4–6 of the 8. Richness is the most biased low, Shannon's less so, Simpson's is nearly right.
+- **Step 3.** A sample of 20 usually finds 4–6 of the 8. Richness is the most biased low, Shannon's less so, Simpson's least of all — though how close it gets depends on the community and the estimator.
 - **Step 4.** With $m$ = 0 species are lost one after another and eventually one takes over. A little immigration halts the slide. It is the Drift Room with species in place of alleles.
 - **Step 5.** $p$ = 0.4, 0.3, 0.2, 0.1; $H$′ ≈ 1.28, e<sup>$H$′</sup> ≈ 3.6; $D$ = 0.30, 1/$D$ ≈ 3.3; $J$′ ≈ 0.92.
 - **Step 6.** Richness climbs towards 8 as $n$ grows; Simpson's barely moves. Chao1 is one estimator of unseen species.

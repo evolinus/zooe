@@ -454,11 +454,11 @@
           + `each is as likely to persist as it ever was — but because there are not enough of them `
           + `to keep the rest topped up.`;
     } else {
-      txt = `Occupancy settled near <strong>p = ${p.toFixed(2)}</strong>, against a predicted `
+      txt = `Occupancy ended at <strong>p = ${p.toFixed(2)}</strong>, against a predicted `
           + `p* = ${sim.pStar.toFixed(3)} = 1 ${P.h > 0 ? `− ${P.h.toFixed(2)} ` : ''}− ${P.e.toFixed(2)}/${P.c.toFixed(2)}. `
           + `Underneath that steady number, <strong>${LAB.fmtInt(r.extinguished[FRAMES])}</strong> local `
           + `populations went extinct over the run and <strong>${LAB.fmtInt(r.colonised[FRAMES])}</strong> `
-          + `new ones were founded. Nothing on the landscape is at rest; the fraction is.`;
+          + `new ones were founded. Nothing on the landscape is at rest; the fraction only hovers.`;
     }
     if (sim.runs.length > 1) {
       const finals = sim.runs.map(x => x.occupied[FRAMES] / P.H);

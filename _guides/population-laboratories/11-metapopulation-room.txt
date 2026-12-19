@@ -3,7 +3,7 @@ num: 11
 title: The Metapopulation Room
 kicker: Patch occupancy
 part: Part VI — Life spread across space
-focus: A network of patches persists although every local population goes extinct; occupancy settles at p* = 1 − h − e/c, and habitat loss lowers it one for one.
+focus: A network of patches persists although every local population goes extinct; occupancy hovers around p* = 1 − h − e/c, habitat loss lowers it one for one, and a small finite network can still lose every patch by chance.
 colour: #454B96
 before: The Crowding Room (02), whose equilibrium this room's p* is compared with.
 
@@ -28,7 +28,7 @@ Every other room counts individuals; this one counts populations. Each patch is 
 
 # step core 10 | Occupancy settles
 set: The defaults: 100 patches, $p$<sub>0</sub> = 0.10, $c$ = 0.50, $e$ = 0.20, time span 80, 1 replicate.
-predict: Calculate $p$* = 1 − $e$/$c$. Will the landscape settle there?
+predict: Calculate $p$* = 1 − $h$ − $e$/$c$ (no habitat is destroyed yet, so $h$ = 0). Will the landscape settle there?
 run: Press **Run**.
 look: the solid line against the dashed equation and the purple $p$* line, and the *Colonisation and extinction vs. occupancy* panel.
 explain: Why is colonisation a hump and extinction a straight line? Where do they cross?

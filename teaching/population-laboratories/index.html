@@ -1403,7 +1403,7 @@
         <ul>
           <li><span class="gloss" data-help="glosPopulation">Population</span> — a group of the same species, in one place, that could interbreed — the unit everything here is measured in.</li>
           <li><span class="gloss" data-help="glosPerCapita">Per-capita rate</span> — per individual, per unit of time. Ask of every rate whether it is this or a population total.</li>
-          <li><span class="gloss" data-help="glosDensityDependence">Density dependence</span> — a birth or death rate that changes with crowding. Only this can regulate a population.</li>
+          <li><span class="gloss" data-help="glosDensityDependence">Density dependence</span> — a birth or death rate that changes with crowding. This feedback is what can regulate a population, pulling it back towards a level; other forces, such as weather or dispersal, can still move that level or push numbers away from it.</li>
           <li><span class="gloss" data-help="rIntrinsic">Intrinsic rate of increase (<em>r</em>)</span> — the per-capita growth rate of a population that nothing is holding back.</li>
           <li><span class="gloss" data-help="carryingK">Carrying capacity (<em>K</em>)</span> — the size at which births balance deaths, so the population stops changing.</li>
           <li><span class="gloss" data-help="glosEquilibrium">Equilibrium</span> — a state in which nothing is changing — and the real question is whether it attracts.</li>
@@ -2964,7 +2964,7 @@
           <div class="chip sp-a">Prey equilibrium N*<span id="nStarDisp_pd">—</span></div>
           <div class="chip pred">Predator equilibrium P*<span id="pStarDisp_pd">—</span></div>
         </div>
-        <div class="panel-note">Small dots mark the peaks. The predator's peaks always sit to the <em>right</em> of the prey's, by about a quarter of a cycle — predators can only become numerous after their food already has.</div>
+        <div class="panel-note">Small dots mark the peaks. Here the predator's peaks sit to the <em>right</em> of the prey's — predators can only become numerous after their food already has. In the classic model with small swings the lag is about a quarter of a cycle; wider swings, the other models and real systems can lag by more or less.</div>
       </div>
       <div class="panel" style="--accent: #8C3F5D;">
         <div class="panel-head">
@@ -3049,13 +3049,13 @@
 
     <div class="room-payoff">
       <h2>What to notice</h2>
-      <p>The predator's peaks trail the prey's by a quarter of a cycle, always and for a reason: predators can only build up after their food has, and prey can only recover after the predators have starved. Look hard at the <span class="gloss" data-help="glosEquilibrium">equilibrium</span> too — the prey's equilibrium abundance N* = m/(a(e − m·h)) contains no prey parameters whatsoever. Feeding the prey population better cannot make it commoner; it makes predators commoner instead, and past a threshold it destabilises the pair entirely. Enrichment passing straight through one level to the one above it is the arithmetic behind a <span class="gloss" data-help="glosTrophicCascade">trophic cascade</span>.</p>
+      <p>In these models the predator's peaks trail the prey's, and for a reason: predators can only build up after their food has, and prey can only recover after the predators have starved. How long the lag is depends on the model and on the size of the swings. The quarter-cycle lag is the classic model's result close to equilibrium; a wide orbit lags by less, and real predator–prey cycles show a range of lags. Look hard at the <span class="gloss" data-help="glosEquilibrium">equilibrium</span> too — the prey's equilibrium abundance N* = m/(a(e − m·h)) contains no prey parameters whatsoever. Feeding the prey population better cannot make it commoner; it makes predators commoner instead, and past a threshold it destabilises the pair entirely. Enrichment passing straight through one level to the one above it is the arithmetic behind a <span class="gloss" data-help="glosTrophicCascade">trophic cascade</span>.</p>
       <p><strong>Where this goes next.</strong> The <button type="button" class="room-link" onclick="switchTab('overshoot');">Overshoot</button> room made cycles out of one species and a time lag; this room makes them out of two species and a feedback, and the <span class="gloss" data-help="glosLimitCycle">limit cycle</span> you get from an enriched environment is a third kind again. The <button type="button" class="room-link" onclick="switchTab('keystone');">Keystone</button> room drops this predator into the <button type="button" class="room-link" onclick="switchTab('neighbours');">Neighbours</button> room's competition, where its effect on who survives is the opposite of what you would guess.</p>
     </div>
     <div class="room-discuss">
       <h2>Questions to discuss</h2>
       <ol>
-        <li>Why do the predator’s peaks always trail the prey’s?</li>
+        <li>Why do the predator’s peaks trail the prey’s here, and what could make the lag longer or shorter than a quarter of a cycle?</li>
         <li>Why can enriching the prey’s environment destabilise the pair?</li>
         <li>Why would a predator with other prey to eat be less likely to drive this one extinct?</li>
       </ol>
@@ -3567,7 +3567,7 @@
     <div class="room-payoff">
       <h2>What to notice</h2>
       <p>Two communities can hold the same species and still differ enormously in diversity, because diversity is richness <em>and</em> evenness. The three effective numbers say so at a glance: they agree only for a perfectly even community, and the gap between them is the unevenness. They also disagree about rare species. Add one, and richness goes up by a whole species, Shannon's number by a little, and Simpson's hardly at all. Choosing an index is choosing how much the rare species should count.</p>
-      <p>Then notice what sampling does to each of them. Richness is the worst behaved: a sample can miss a species but never invent one, so it is always too low, and how low depends mostly on how hard you looked. Two samples of different size compared on richness are mostly comparing effort. Shannon's number is biased low too, though less; Simpson's is nearly right from a few dozen individuals, because the commonest species that decide it are the ones a small sample does catch.</p>
+      <p>Then notice what sampling does to each of them. Richness is the worst behaved: a sample can miss a species but never invent one, so it is always too low, and how low depends mostly on how hard you looked. Two samples of different size compared on richness are mostly comparing effort. Shannon's number is biased low too, though less; Simpson's is the least biased of the three, because the commonest species that decide it are the ones a small sample does catch. How small a sample is good enough depends on the community &mdash; an even one with many species needs more &mdash; and on the estimator: these are the plug-in formulas, and bias-corrected estimators exist for all three.</p>
       <p>Finally, the drift: with no immigration, diversity drains away with no cause at all. No species is better than any other, yet one after another is lost, and in the end one holds the whole community &mdash; which one is luck. A trickle of immigrants is enough to stop the slide, and the level it settles at depends on <em>J</em> and <em>m</em>, not on any of the species. How diverse a place is depends on how large and how connected it is, as well as on who lives there.</p>
       <p><strong>Where this comes from.</strong> The <button type="button" class="room-link" onclick="switchTab('keystone');">Keystone</button> room showed that a predator can decide whether a competitor survives; these are the numbers in which such a change would be reported. And the drift is the Drift Room of the <a href="../evolutionary-laboratories/#drifting" target="_blank" rel="noopener">Evolutionary Laboratories</a> with species in place of alleles: Simpson's &Sigma;<em>p<sub>i</sub></em>&sup2; is exactly the chance that two gene copies are the same allele, so 1 &minus; <em>D</em> is the heterozygosity a population geneticist would calculate. <strong>Where this goes next.</strong> The <button type="button" class="room-link" onclick="switchTab('turnover');">Turnover</button> room measures several communities at once, and asks how the diversity of a landscape is made up from the diversity of its sites.</p>
     </div>
@@ -3782,7 +3782,7 @@
       <h2>What to notice</h2>
       <p>Local diversity and regional diversity are different numbers, and one does not predict the other. A landscape of identical sites holds no more species than any one of them, however many sites there are; a landscape of distinct sites holds <em>N</em> times as many as a typical one. Drag the bars until two landscapes have the same &alpha; and different &gamma; &mdash; it is easy &mdash; and a table of site diversities, however long, says nothing about the region: it takes &beta;. Notice too that the measure matters, and which way it goes says something. Under <em>Nested</em>, &beta; is largest by richness: the sites differ only in their rare species, which Shannon and Simpson discount. Under <em>Gradient</em> it is largest by Simpson: each site's commonest species is its own, while the rare tails overlap from one site to the next.</p>
       <p>Then watch the drift make turnover out of nothing. Every site starts with the same species in the same proportions; each loses species by chance, and they do not lose the same ones, so &beta; climbs while &alpha; falls. Immigration from a shared pool works against it, pulling every site back towards the same community &mdash; and if the sites start out different, under <em>Its own row</em>, immigration erases that difference too. Mixing makes places locally richer and regionally the same.</p>
-      <p>Finally, the comparison in the middle panel. Splitting the same number of individuals into several isolated sites makes each one lose species faster, but not the same species, so together they usually hold more than one large site. With no immigration they always do in the end: each small site finishes with a species of its own, and the large site with a single one. The large site often leads for a while early on, when the small sites have each lost their rare species and it has not yet lost its own &mdash; but under pure chance, several small comes out ahead. That is not the answer conservation usually reaches, and the difference is the point: what makes small sites risky in reality &mdash; edges, species that need a large area, a single disaster &mdash; is everything this model leaves out.</p>
+      <p>Finally, the comparison in the middle panel. Splitting the same number of individuals into several isolated sites makes each one lose species faster, but not the same species, so across replicate landscapes they tend to hold more than one large site. With no immigration, each site eventually finishes with a single species, and the large site with one; the small sites usually finish on different species, but two can finish on the same one, so a particular run can end level, and before the end the large site can lead. It often does early on, when the small sites have each lost their rare species and it has not yet lost its own &mdash; but under pure chance, several small tends to come out ahead. That is not the answer conservation usually reaches, and the difference is the point: what makes small sites risky in reality &mdash; edges, species that need a large area, a single disaster &mdash; is everything this model leaves out.</p>
       <p><strong>Where this comes from.</strong> Each site is a community from the <button type="button" class="room-link" onclick="switchTab('diversity');">Diversity</button> room, measured the same way. The drift apart is the Migration Room of the <a href="../evolutionary-laboratories/#migration" target="_blank" rel="noopener">Evolutionary Laboratories</a> with species in place of alleles: what &beta; measures here, <em>F</em><sub>ST</sub> measures there, and both fall as exchange between places rises. <strong>Where this goes next.</strong> The <button type="button" class="room-link" onclick="switchTab('metapopulation');">Metapopulation</button> room keeps the sites and changes the question: not which species each patch holds, but whether one species holds it at all.</p>
     </div>
     <div class="room-discuss">
@@ -3819,13 +3819,14 @@
     <div class="room-brief">
       <h2>Start here</h2>
       <p><strong>What it shows.</strong> Every other room counts individuals. This one counts <em>populations</em>. The landscape is a set of patches; each patch holds a local population or stands empty; occupied patches go extinct and empty ones get colonised from the occupied ones. Nothing here asks how many individuals a patch holds &mdash; a patch is occupied or it is not. What survives is the <span class="gloss" data-help="glosMetapopulation">metapopulation</span>, and it survives something that kills every one of its parts.</p>
+      <p><strong>Chance in the grid, none in the equation.</strong> The grid is stochastic: every extinction and colonisation is drawn at random, patch by patch. The dashed line is Levins' deterministic equation, and <var>p</var>* is where that equation settles &mdash; the occupancy a large landscape typically hovers around, not a promise that it will last. No colonists arrive from outside the grid, so an empty landscape stays empty, and any finite grid run long enough will eventually lose every patch. On a hundred patches at the defaults that wait is far longer than any run; on a dozen it can happen in front of you.</p>
       <p class="try-head"><span class="try-label">Try this.</span></p>
       <ol class="try-steps">
         <li>Run the defaults and watch occupancy. Once the curve has flattened, keep watching the grid.</li>
         <li>Set <em>e</em> above <em>c</em> and run again. Nothing is wrong with any individual patch: what becomes of the whole?</li>
         <li>Open <em>More parameters</em> and destroy some habitat, a little at a time, watching what <em>p*</em> does compared with how much you took.</li>
       </ol>
-      <p class="room-predict"><span class="try-label">Predict first.</span> Before step 1, work out <var>p</var>* = 1 − <var>e</var>/<var>c</var> and decide whether the landscape will settle there — and whether the grid will stop changing once it does.</p>
+      <p class="room-predict"><span class="try-label">Predict first.</span> Before step 1, work out <var>p</var>* = 1 − <var>h</var> − <var>e</var>/<var>c</var> (no habitat is destroyed yet, so <var>h</var> = 0 and <var>p</var>* = 1 − <var>e</var>/<var>c</var>) and decide whether the landscape will settle there — and whether the grid will stop changing once it does.</p>
       <p class="room-guide"><a class="room-guide-link" href="guides/11-metapopulation-room.pdf" target="_blank" rel="noopener">Room guide (PDF)</a> <span class="room-guide-time" data-guide="11-metapopulation-room">core path 34 min · MSc extension +28 min</span> <span class="room-guide-what">— step-by-step predict, run, explain, with worksheet questions</span></p>
     </div>
 
@@ -3973,6 +3974,7 @@
         <li><strong>Every patch can be reached from every other.</strong> Patches have no positions, so distance costs nothing and a coloniser is as likely to cross the landscape as to hop next door. Real colonisation falls off sharply with distance, which makes real metapopulations far more fragile than this one — the nearest occupied patch is what matters, not the average.</li>
         <li><strong>Extinction risk does not depend on how full the neighbourhood is.</strong> Immigrants found new populations here, and never top up an existing one. When they do, extinction falls as <em>p</em> rises — the rescue effect — and occupancy can become all-or-nothing rather than settling gently at <em>p*</em>.</li>
         <li><strong>All patches are the same size and quality.</strong> One <em>e</em>, one <em>c</em>, for every patch in the landscape. Real patch networks are usually carried by a few large, reliable ones, and a model that averages them away will say a network is safe when the loss of one patch would end it.</li>
+        <li><strong>No colonists from outside the network.</strong> Every coloniser comes from a patch on the grid, so a landscape that has lost its last patch can never be refounded. With a mainland or a neighbouring network sending colonists, empty would no longer be the end.</li>
         <li><strong>Colonisation and extinction are instantaneous.</strong> A patch is recolonised the moment a coloniser arrives, with no founding phase in which the new population is small and likely to fail. That is the <button type="button" class="room-link" onclick="switchTab('growth');">Growth</button> room's lesson about small numbers, left out here.</li>
         <li><strong>The landscape does not change while the model runs.</strong> Destroyed habitat is destroyed before the first frame. Habitat lost gradually leaves a metapopulation sitting above the occupancy its landscape can now support, and paying it off slowly &mdash; an extinction debt this room cannot show.</li>
       </ul>
@@ -3980,7 +3982,7 @@
 
     <div class="room-payoff">
       <h2>What to notice</h2>
-      <p>The steady fraction is made of nothing steady. Park the scrubber after the curve flattens, step forward, and watch: <em>p</em> holds while patches wink out and are refounded underneath it, and the two counters keep climbing to the end of the run. Persistence at the landscape scale is not the absence of extinction — it is extinction being outrun.</p>
+      <p>The steady fraction is made of nothing steady. Park the scrubber after the curve flattens, step forward, and watch: <em>p</em> holds while patches wink out and are refounded underneath it, and the two counters keep climbing to the end of the run. Persistence at the landscape scale is not the absence of extinction — it is extinction being outrun. Outrun for now, not for ever: with no source outside it, a finite network can still go out all at once, and the smaller it is, the sooner that becomes likely. <em>p</em>* describes the typical occupancy while the network lasts, not a guarantee that it will.</p>
       <p>Notice what <em>p*</em> is made of, too. Only the ratio <em>e</em>/<em>c</em> appears in it: double both rates and the equilibrium does not move, though the turnover beneath it doubles. And a species can be driven out of a landscape in which every patch remains perfectly habitable and every local population is exactly as robust as it ever was &mdash; set <em>e</em> just above <em>c</em> and nothing is wrong anywhere except in the arithmetic of the whole.</p>
       <p><strong>Where this comes from.</strong> This room inverts the lab's unit. The <button type="button" class="room-link" onclick="switchTab('growth');">Growth</button> and <button type="button" class="room-link" onclick="switchTab('crowding');">Crowding</button> rooms asked what happens inside one population; here each of those is reduced to a single bit, and the question becomes what happens to a population of them. The <button type="button" class="room-link" onclick="switchTab('resource');">Resource</button> room's lesson returns in a new form: as there, the ceiling is not a property of the species but of what the environment supplies &mdash; and taking habitat away lowers it one for one.</p>
     </div>
@@ -4035,7 +4037,7 @@
   <script src="js/canvas-utils.js?v=12"></script>
   <script src="js/lab-core.js?v=18"></script>
   <script src="js/plot-core.js?v=20"></script>
-  <script src="js/help.js?v=19"></script>
+  <script src="js/help.js?v=20"></script>
   <script src="js/growth-room.js?v=15"></script>
   <script src="js/crowding-room.js?v=15"></script>
   <script src="js/resource-room.js?v=14"></script>
@@ -4046,7 +4048,7 @@
   <script src="js/keystone-room.js?v=16"></script>
   <script src="js/diversity-room.js?v=3"></script>
   <script src="js/turnover-room.js?v=5"></script>
-  <script src="js/metapopulation-room.js?v=2"></script>
+  <script src="js/metapopulation-room.js?v=3"></script>
   <script src="js/consent.js?v=1"></script>
 </body>
 </html>

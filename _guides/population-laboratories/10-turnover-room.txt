@@ -50,7 +50,7 @@ explain: Why do sites that start alike lose *different* species?
 set: The run you just made.
 predict: The large site holds as many individuals as all the small sites together. After 300 generations, which will hold more species: the small sites together ($γ$) or the large site?
 run: Read *Several small or single large?* and the middle panel's two lines through time.
-explain: Under pure chance, which wins in the end, and why? What real risks to small sites does the model leave out?
+explain: Under pure chance, which tends to win across replicate landscapes, and why? Could a single run end level? What real risks to small sites does the model leave out?
 
 # step ext 10 | By hand
 set: Build two sites with $N$ = 2: site 1 holds species 1 and 2 equally; site 2 holds species 2 and 3 equally.
@@ -83,7 +83,7 @@ explain: Compare with the Migration Room, where $F$<sub>ST</sub> falls as migrat
 - **Step 1.** Identical: $γ$ = $α$, $β$ = 1. Complete turnover: $γ$ = 4$α$, $β$ = $N$ = 4.
 - **Step 2.** Nested: $β$ largest by richness (the sites differ only in rare species, which Shannon and Simpson discount). Gradient: largest by Simpson (each site's commonest species is its own).
 - **Step 3.** $α$ falls as each site loses species; $β$ climbs because the sites lose different species by chance.
-- **Step 4.** The large site often leads early, but with no immigration the small sites together end up holding more: each ends with a species of its own, the large site with one. Edge effects, area-demanding species and single disasters are all missing.
+- **Step 4.** The large site often leads early, but with no immigration the small sites together usually end up holding more: each ends with a single species, the large site with one, and the small sites usually end on different species — though two can end on the same one, so not every run. Edge effects, area-demanding species and single disasters are all missing.
 - **Step 5.** Richness: $γ$ = 3, $α$ = 2, $β$ = 1.5. Shannon: $γ$ ≈ 2.83, $α$ = 2, $β$ ≈ 1.41. Simpson: $γ$ ≈ 2.67, $α$ = 2, $β$ ≈ 1.33.
 - **Step 6.** Immigration from the pooled landscape pulls every site towards the same community, so $β$ falls towards 1.
 - **Step 7.** $β$ falls as $m$ rises, just as $F$<sub>ST</sub> falls with migration: both measure how different places are, for species and for alleles.
