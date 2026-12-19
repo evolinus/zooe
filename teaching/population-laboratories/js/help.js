@@ -713,8 +713,10 @@
       body: `
         <p>Both populations on the same axes, with each one's predicted equilibrium as a dashed line of the
         matching colour. Small dots mark the peaks.</p>
-        <p><strong>What to look for: the quarter-cycle lag.</strong> The predator's peaks are consistently to
-        the right of the prey's, by about a quarter of a full cycle. The reason is causal, not coincidental —
+        <p><strong>What to look for: the lag.</strong> The predator's peaks are consistently to
+        the right of the prey's — in the classic model with small swings, by about a quarter of a full cycle.
+        Wider swings and the other models here lag by different amounts, and so do real predator–prey
+        systems. That the predator follows at all is causal, not coincidental —
         predators can only build up <em>after</em> their food does, and prey can only recover <em>after</em> the
         predators have starved. Each population is chasing where the other one was.</p>
         <p>The four quarters of a cycle read as a story: prey abundant and predators still scarce (prey rising),
@@ -749,7 +751,7 @@
       title: 'The predator–prey phase plane',
       body: `
         <p>Prey on the horizontal axis, predators on the vertical; time does not appear. A whole run is one
-        curve, and it always turns <strong>anticlockwise</strong> — that rotation <em>is</em> the quarter-cycle
+        curve, and it always turns <strong>anticlockwise</strong> — that rotation <em>is</em> the predator's
         lag seen from above.</p>
         <p>The two coloured lines are the <strong>nullclines</strong>. On the teal one the prey stop changing;
         on the rust one the predators stop changing. The rust line is vertical because the predator's fate
@@ -1049,8 +1051,9 @@
         <p><strong>Density-independent</strong> means the opposite: an individual does equally well at any
         density. Weather is the classic example — a frost kills the same <em>proportion</em> of a population
         whether it is crowded or sparse.</p>
-        <p>Only density dependence can regulate a population, because only it can push back harder when numbers
-        rise. It is what turns exponential growth into a curve that levels off, and it is the mechanism the
+        <p>Density-dependent feedback is what can regulate a population, because only it pushes back harder when
+        numbers rise. That does not make other limits unimportant: weather, disturbance and dispersal can still
+        move the level a population is held at, or knock it far from that level. It is what turns exponential growth into a curve that levels off, and it is the mechanism the
         Crowding room installs and the Overshoot room delays. Delaying it is the important twist: density
         dependence that arrives one generation late can destabilise the very population it would otherwise
         hold steady.</p>`
@@ -1197,6 +1200,8 @@
         <p>With few patches, chance dominates: p* can be 0.6 and the landscape still lose every patch at once,
         because "60% of 10" is a handful of coin flips. With many, the simulated line hugs the dashed
         prediction and the equation looks like the whole truth. It is not — it is the large-landscape limit.</p>
+        <p>No colonists come from outside, so an empty landscape stays empty: given long enough, any finite
+        grid loses every patch, and p* describes where occupancy typically sits until then.</p>
         <p><strong>Try this:</strong> take settings that persist comfortably on 400 patches and run them on 16.
         Then run 20 replicates of each and compare how many end empty.</p>`
     },
@@ -1224,7 +1229,7 @@
         <p>It is what makes the colonisation curve a hump rather than a line. At p near 0 there is nobody to
         send colonists; at p near 1 there is nowhere to send them; in between, both are available. Extinction
         has no such shape — it rises steadily with p — so the two cross exactly once.</p>
-        <p><strong>Try this:</strong> double c and e together. p* = 1 − e/c does not move at all, and the
+        <p><strong>Try this:</strong> double c and e together. p* = 1 − h − e/c does not move at all, and the
         turnover counters beside the grid roughly double. The equilibrium is a ratio; the churn underneath it
         is not.</p>`
     },
@@ -1288,7 +1293,8 @@
         limit of the thing being simulated.</p>
         <p><strong>Watch for:</strong> the solid line reaching p* and then staying there while refusing to be
         flat. It wanders around the equilibrium rather than resting on it, because patches keep going out and
-        coming back underneath it.</p>`
+        coming back underneath it. The dashed line never reaches zero from a positive p*; the solid one can,
+        because the grid is finite and nothing arrives from outside to refound it.</p>`
     },
 
     colExtLines: {
@@ -1433,8 +1439,10 @@
         luck — one sample may be well off while the average is right. <strong>Bias</strong> is a habit — the
         average itself sits away from the truth, and taking more samples of the same size never fixes it.</p>
         <p>Richness is biased low, and how low depends on sample size. Shannon's number is biased low too,
-        less badly. Simpson's is nearly unbiased even from small samples, because it depends on the common
-        species, and those are the ones a small sample does catch.</p>`
+        less badly. Simpson's is the least biased of the three, because it depends on the common
+        species, and those are the ones a small sample does catch — but it is still a little low, and how
+        small a sample can be depends on the community: an even community with many species needs a bigger
+        one. These are the plug-in estimates; bias-corrected estimators do better for all three.</p>`
     },
 
     neutralJ: {
@@ -1635,9 +1643,11 @@
         <p>This is the shape of a real argument in conservation — SLOSS, whether a fixed area of reserve is
         better as one large block or several small ones. Under neutral drift each small site loses species
         faster than the large one, so α falls below the plum line; but the small sites lose <em>different</em>
-        species, so together they usually hold more than the large one. With no immigration they always do in
-        the end: each small site finishes with one species of its own, the large site with a single one. The
-        large site often leads for a while early on, before the small sites have finished losing species.</p>
+        species, so across replicate landscapes they tend to hold more than the large one. With no immigration
+        each site eventually finishes with a single species, the large site with one; the small sites usually
+        finish on different species, but two of them can finish on the same one, so not every run ends with
+        several small ahead. The large site often leads for a while early on, before the small sites have
+        finished losing species.</p>
         <p><strong>Read it as arithmetic, not advice.</strong> Nothing here makes small sites riskier: no edge
         effects, no species that need a large area, no disasters that wipe out a small site. Those are why the
         real answer usually favours large, and they are all left out.</p>`
