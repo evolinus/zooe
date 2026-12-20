@@ -186,7 +186,7 @@ Don't delete them, and don't let a re-copy of an app overwrite `main.html`.
 `teaching/evolution-and-mosquitoes/` (titled *Why do mosquitoes exist?*) is the mosquito edition of the junior
 labs (ages 14–17), with an Italian lecture that runs the rooms live inside its
 slides (`presentazione/lezione.html`, `?parte=mutazione|deriva|selezione` for
-its three lessons), the lecture's PDF guides and the `.pptx`, all linked from
+its three lessons), the lecture’s PDF guides, the student worksheets and the `.pptx`, all linked from
 the app's own README tab. Nothing on the site links to it yet, on purpose.
 Two things keep it unlisted: a `sitemap: false` default for the folder in
 `_config.yaml`, and a `robots` noindex in `index.html` and
@@ -199,7 +199,7 @@ repo's root:
 
 ```bash
 rsync -a --exclude .DS_Store index.html js img audio ../zooe/teaching/evolution-and-mosquitoes/
-rsync -a --exclude .DS_Store presentazione/lezione.html presentazione/lezione presentazione/guide presentazione/zanzare-lezione.pptx ../zooe/teaching/evolution-and-mosquitoes/presentazione/
+rsync -a --exclude .DS_Store presentazione/lezione.html presentazione/lezione presentazione/guide presentazione/schede presentazione/zanzare-lezione.pptx ../zooe/teaching/evolution-and-mosquitoes/presentazione/
 ```
 
 That overwrites the two noindex tags, so put them back while the app is
