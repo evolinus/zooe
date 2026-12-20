@@ -15,16 +15,18 @@ A shape is copied once with an error. That copy is a new mutation, carried by on
 - Predict that a new neutral mutation is usually lost, and quickly.
 - Use the tally to estimate the probability of survival, and relate it to 1/$N$.
 - Explain why a lost mutation is not evidence that it was harmful.
+- Explain why about a third of every generation leaves no offspring, and why that loses most new mutations at once.
 
 # objectives ext
 - Use $u$ = 1/$N$, E[$T$<sub>fix</sub>] ≈ 2$N$ and E[$T$<sub>loss</sub>] ≈ 2 ln $N$ to predict the room's numbers.
 - Explain why the tally is so variable from one press to the next.
+- Explain why every population descends from a single founder, and derive $u$ = 1/$N$ (and $k$/$N$) from the founders being equally likely to be that ancestor.
 - Predict how much a selective advantage would change the survival chance, and test it in the Selection Room.
 
 # routes
-- **35-minute practical (BSc):** steps 1–4 and questions 1–3.
+- **40-minute practical (BSc):** steps 1–5 and questions 1–3.
 - **Lecture demonstration (10 minutes):** step 2, asking the class to guess the tally before pressing.
-- **MSc:** steps 5–7 and questions 4–6; step 7 leads straight into the Selection Room.
+- **MSc:** steps 6–9 and questions 4–7; step 9 leads straight into the Selection Room.
 
 # step core 5 | A mutation appears
 set: Step 1 of the room. Any starting shape.
@@ -52,6 +54,13 @@ predict: Which population will finish first: the one where the mutation is lost,
 run: Simulate and watch the generation counters of the two populations.
 explain: Why is the losing population over almost at once, while the winner grinds on? What does this say about how much new variation is present in a population at any moment?
 
+# step core 8 | One generation at a time
+set: Step 3 of the room, $N$ = **20**, after pressing **Mutate** in step 1.
+predict: Every individual of the next generation draws its parent at random from the current one. What fraction of the current generation will leave no offspring at all? Will the mutant?
+run: Press **Draw the parents** five or six times, counting the faded squares (no offspring) in each generation. Then press **To the last colour** and watch the colours thin out.
+look: the faded squares, the gold lines that carry the mutation, and the number of colours left.
+explain: About a third of every generation leaves no offspring, although none is less fit. How does that explain why a new mutation is so often lost in its very first generation? At the end, whose colour was left — and what would have had to happen for it to be the mutant's?
+
 # step ext 12 | Check the theory
 set: $N$ = 12, 20, 50 and 100 in turn.
 predict: Fill in a table before you run: for each $N$, the survival probability 1/$N$, the expected time to fixation for a winner (≈ 2$N$ generations) and the expected time to loss for a loser (≈ 2 ln $N$).
@@ -64,6 +73,13 @@ set: $N$ = 20.
 predict: If each population has a 1-in-20 chance of a win, the tally follows a geometric distribution with mean 20. Roughly how spread out will five tallies be?
 run: Simulate five times and record the tallies. Compute their mean and range.
 explain: The standard deviation of a geometric distribution is nearly as large as its mean. How should that change the way you read any single tally?
+
+# step ext 10 | The common ancestor
+set: Step 3 of the room, $N$ = **12**.
+predict: Every game ends with one colour: the whole population descends from one founder of G0. If no founder is fitter than another, what is the chance that this founder is the mutant? After how many generations should a single colour be left? (The coalescent gives about 2$N$(1 − 1/$N$).)
+plines 3
+run: Press **To the last colour**, then **Start again**, at least ten times (pool results with others if you can). Note the generation at which each game ends; the room keeps the tally of the mutant's wins.
+explain: Show that "each of the $N$ founders is equally likely to be the common ancestor" gives a fixation probability of exactly 1/$N$ for a new neutral mutation, and $k$/$N$ for one present in $k$ copies. Why does the argument stop working once the mutation changes fitness?
 
 # step ext 8 | Give it an advantage
 set: Go to the **Selection Room**: Haploid, $N$ = 100, initial $p$ = 0.01 (one copy), $s$ = 0.10.
@@ -78,12 +94,15 @@ explain: Compare with the approximation $u$ ≈ 2$s$. Why is a clearly beneficia
 - [ext] Show that the expected number of new neutral mutations that eventually fix per generation is independent of $N$ (the rate of neutral substitution equals the mutation rate). Use the room's numbers.
 - [ext] Why is the time a winner takes (≈ 2$N$) so much longer than the time a loser takes (≈ 2 ln $N$)?
 - [ext] What changes if the population is diploid rather than haploid?
+- [ext] Step 3 always ends with a single colour. Why does that alone make the fixation probability of a new neutral mutation 1/$N$, without solving any diffusion equation?
 
 # check
 - **Step 1.** The copy differs in one small, random way. It is neither good nor bad: there is no environment here to judge it.
 - **Step 2.** Survival probability is 1/20. The tally is often near 20 but varies widely — anything from a handful to fifty or more is normal.
 - **Step 3.** At $N$ = 100 the tally is typically around 100. The rule: the number of populations needed is about $N$, because the chance of survival is 1/$N$.
 - **Step 4.** The losing population usually finishes within a few generations; the winner takes many tens. Most of the new variation in a population at any time is about to vanish.
-- **Step 5.** At $N$ = 20: $u$ = 0.05, $T$<sub>fix</sub> ≈ 40, $T$<sub>loss</sub> ≈ 6. At $N$ = 100: 0.01, about 200 and about 9. Single runs scatter widely around all three, least for the loss time.
-- **Step 6.** Five tallies at $N$ = 20 typically range from under 10 to over 40, with a mean near 20.
-- **Step 7.** With $s$ = 0.1, $u$ ≈ 1 − e<sup>−0.2</sup> ≈ 0.18: about 2 of 10 runs fix it, against 0.1 expected without the advantage. The advantage is real but drift still decides most outcomes while the mutation is rare.
+- **Step 5.** Each individual leaves a binomial(20, 1/20) number of offspring, so the chance of leaving none is (1 − 1/20)<sup>20</sup> ≈ 0.36: about 7 of the 20 squares are faded in a typical generation, and the mutant is lost in its first generation about 36% of the time. The colours thin out until one is left — after about 37 generations on average at $N$ = 20, though anything from under 20 to over 60 is common. It is the mutant's colour about 1 time in 20, and that is exactly when the mutation fixes.
+- **Step 6.** At $N$ = 20: $u$ = 0.05, $T$<sub>fix</sub> ≈ 40, $T$<sub>loss</sub> ≈ 6. At $N$ = 100: 0.01, about 200 and about 9. Single runs scatter widely around all three, least for the loss time.
+- **Step 7.** Five tallies at $N$ = 20 typically range from under 10 to over 40, with a mean near 20.
+- **Step 8.** Ten games at $N$ = 12 usually give no win or one; pooled over many, the mutant's colour is left about 1 time in 12 (8%). A single colour remains after about 21 generations on average (2$N$(1 − 1/$N$) = 22), with half the games over by about 18 and one in ten lasting more than 37. Going back in time, lineages merge whenever two copies share a parent until one ancestor is left; nothing distinguishes the founders, so each is that ancestor with probability 1/$N$, and a mutation in $k$ founders fixes with probability $k$/$N$ — its frequency. With selection the founders are no longer exchangeable: the mutant's lineage grows faster, and $u$ ≈ 2$s$ instead.
+- **Step 9.** With $s$ = 0.1, $u$ ≈ 1 − e<sup>−0.2</sup> ≈ 0.18: about 2 of 10 runs fix it, against 0.1 expected without the advantage. The advantage is real but drift still decides most outcomes while the mutation is rare.
