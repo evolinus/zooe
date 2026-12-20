@@ -46,6 +46,8 @@
     const oddsBox = el('odds');
     const chartCvs = el('chart');
     const readingText = el('readingText');
+    const gameBtn = el('gameBtn'), gameReset = el('gameReset'), gameRun = el('gameRun');
+    const gameStats = el('gameStats'), gameBoard = el('gameBoard');
     // The name is the card's own heading, carried here so the canvas can say
     // which population it is drawing when a screen reader reaches it.
     const panels = [
@@ -501,6 +503,295 @@
       statusLine.textContent = T('fate.statusDone', 'finished — generation {g}', { g: maxG });
     }
 
+    // ------------------------------------------------------ the parents game
+    //
+    // Step 3 is the same model as step 2, slowed down to one generation per
+    // press, so that the two numbers the odds box only reports can be watched
+    // happening.
+    //
+    // First, why a neutral mutant is lost so often: each individual of the next
+    // generation draws one parent at random, with replacement, so a parent's
+    // offspring number is binomial(N, 1/N) and the chance of leaving none is
+    // (1 − 1/N)^N — close to 1/e, about 0.37, for every N on offer. When the one
+    // mutant is among that third, the mutation is gone in a single generation.
+    // Counting the faded squares makes that third visible.
+    //
+    // Second, why the survival probability is exactly 1/N. Every G0 individual
+    // gets a background colour of its own and every offspring takes its
+    // parent's, so a colour is a lineage. The colours thin out by drift alone
+    // until one lineage is everybody's — the coalescent, read forwards: going
+    // back, lineages merge whenever two copies share a parent, and all N have
+    // merged into one ancestor after about 2N generations. With no selection
+    // the N founders are exchangeable, so each has the same chance, 1/N, of
+    // being that ancestor; the mutation is only a label on one lineage, and it
+    // is fixed exactly when that lineage is the one left. That is why the game
+    // does not stop when the mutation is lost: it runs on until a single colour
+    // remains, and a second button plays the ~2N generations through, which
+    // would be too many presses at N = 100.
+    //
+    // The generations are drawn one under the other, G0 at the top, offspring
+    // lined up in their parents' order and joined to them by thin lines, so the
+    // genealogy is read directly off the board.
+    //
+    // game.rows: one per generation, oldest first. A row holds
+    //   c    — who has the mutation (1) and who not (0), one per place;
+    //   fam  — the G0 individual each one descends from (its colour);
+    //   par  — for G1 on, the place of each one's parent in the row above;
+    //   kids — once the next generation is drawn, how many offspring each had.
+    let game = null;
+    // Across every game played since the page opened: how often the mutant had
+    // no offspring in its very first generation. The point of the tally is that
+    // it comes out near 1/e whatever the population size, so it is not reset
+    // when N changes.
+    let firstTries = 0, firstLosses = 0;
+    // Games played to the last colour, per population size (the odds are 1 in N,
+    // so mixing sizes would blur them): how many, and how many the mutant's
+    // colour won.
+    const ends = {};
+    let runTimer = null;
+    // The pace of "To the last colour". The last colour takes about 2N
+    // generations, so at N = 100 the pace doubles: a typical game still ends
+    // in some ten seconds, and a board of 100 squares redraws in well under
+    // the interval.
+    const runMs = () => (N >= 100 ? 45 : 90);
+    // With many generations the board would grow without end: past this many
+    // rows only G0 (where the colours come from) and the latest ones stay.
+    const GAME_ROWS_SHOWN = 5;
+
+    const count = (a) => a.reduce((x, y) => x + y, 0);
+    const families = (row) => new Set(row.fam).size;
+    const gameOver = () => !game || families(game.rows[game.rows.length - 1]) === 1;
+
+    function stopRun() {
+      clearInterval(runTimer); runTimer = null;
+    }
+
+    function toggleRun() {
+      if (runTimer) { stopRun(); renderGame(); return; }
+      if (!mutant || gameOver()) return;
+      runTimer = setInterval(() => {
+        stepGame();
+        if (gameOver()) { stopRun(); renderGame(); }
+      }, runMs());
+      renderGame();
+    }
+
+    function newGame() {
+      stopRun();
+      const c = new Array(N).fill(0);
+      c[Math.floor(Math.random() * N)] = 1;
+      game = { rows: [{ c, fam: c.map((_, i) => i), kids: null }] };
+      renderGame();
+    }
+
+    function stepGame() {
+      if (!mutant || !game) return;
+      const last = game.rows[game.rows.length - 1];
+      if (families(last) === 1) return;
+      const p = [];
+      for (let i = 0; i < N; i++) p.push(Math.floor(Math.random() * N));
+      // The offspring are lined up in the order of their parents: the first
+      // parent's children first, then the second's, and so on. Who has how
+      // many children is unchanged (the draw is the same); only the seating
+      // is, and with it the lines from parents to offspring never cross —
+      // each parent fans out to a block of its own just below. It also puts
+      // each family's colour in one block, which makes the thinning easy to see.
+      p.sort((a, b) => a - b);
+      last.kids = new Array(N).fill(0);
+      p.forEach(j => { last.kids[j]++; });
+      game.rows.push({ c: p.map(j => last.c[j]), fam: p.map(j => last.fam[j]), par: p, kids: null });
+      if (game.rows.length === 2) {
+        firstTries++;
+        if (!count(game.rows[1].c)) firstLosses++;
+      }
+      const now = game.rows[game.rows.length - 1];
+      if (families(now) === 1) {
+        const e = ends[N] || (ends[N] = { tries: 0, wins: 0 });
+        e.tries++;
+        if (count(now.c)) e.wins++;
+      }
+      renderGame();
+    }
+
+    // The two pictures, made once per mutation and shared by every square of
+    // the board; the squares scale them, so a resize does not need new ones.
+    let tileImgs = null;
+    function gameImages() {
+      if (!tileImgs) {
+        tileImgs = {
+          anc: renderSprite(ancestor, 72).toDataURL(),
+          mut: mutant ? renderSprite(mutant, 72).toDataURL() : null
+        };
+      }
+      return tileImgs;
+    }
+
+    // Family colours: hues spread by the golden angle, so neighbours on the
+    // board never get two near shades even at N = 100; pastel, so that the
+    // shape drawn on top stays the thing one looks at. The edge is the same
+    // hue, darker. The lines to the offspring are all one neutral colour: the
+    // squares already say the family, and one colour keeps the gold lines of
+    // the mutation the only ones that stand out.
+    const famHue = (f) => Math.round((f * 137.508) % 360);
+    const famColour = (f) => 'hsl(' + famHue(f) + ' 55% 91%)';
+    const famEdge = (f) => 'hsl(' + famHue(f) + ' 32% 70%)';
+
+    // One generation in a single row where it fits (12 and 20 do on a laptop),
+    // otherwise as few lines as keep a square at least 26 px; every generation
+    // uses the same shape, so a place sits under the same place above it.
+    // A generation on several lines is filled column by column, not line by
+    // line: the order of the places (and so the order of the offspring, which
+    // follow their parents) runs left to right across all its lines, and the
+    // lines to the next generation fan out downwards instead of crossing over
+    // from the first line of parents to the first line of offspring.
+    function gameShape(n) {
+      const gap = 4;
+      const w = Math.max(200, gameBoard.clientWidth - 64);   // 64: the row label
+      const maxCols = Math.max(1, Math.floor((w + gap) / (26 + gap)));
+      const lines = Math.ceil(n / maxCols);
+      const cols = Math.ceil(n / lines);
+      const size = Math.min(52, Math.floor((w - (cols - 1) * gap) / cols));
+      return { cols, lines, size };
+    }
+
+    function rowHtml(row, g, imgs, shape) {
+      const n = row.c.length, k = count(row.c);
+      // Once one colour is left, the G0 individual it came from is outlined:
+      // the ancestor of the whole population, found by chance among the N.
+      const lastRow = game.rows[game.rows.length - 1];
+      const ancestorFam = g === 0 && families(lastRow) === 1 ? lastRow.fam[0] : -1;
+      let tiles = '';
+      for (let i = 0; i < n; i++) {
+        const m = row.c[i] === 1 && imgs.mut;
+        tiles += '<div class="fg-t' + (m ? ' mut' : '') + (row.kids && !row.kids[i] ? ' none' : '') +
+          (row.fam[i] === ancestorFam ? ' anc' : '') + '"' +
+          ' style="background:' + famColour(row.fam[i]) + ';border-color:' + famEdge(row.fam[i]) + '">' +
+          '<img src="' + (m ? imgs.mut : imgs.anc) + '" alt="">' +
+          (row.kids ? '<em>×' + row.kids[i] + '</em>' : '') + '</div>';
+      }
+      return '<div class="fg-gen" data-g="' + g + '"><div class="fg-lbl"><b>G' + g + '</b><span>' +
+        T('fate.game.rowMut', '{k} with the mutation', { k }) + '</span></div>' +
+        '<div class="fg-row" style="grid-auto-flow:column;grid-template-columns:repeat(' + shape.cols + ',' + shape.size + 'px);' +
+        'grid-template-rows:repeat(' + shape.lines + ',' + shape.size + 'px)">' + tiles + '</div></div>';
+    }
+
+    // Thin lines from every parent to each of its offspring in the row below,
+    // so the family tree can be read directly, not only through the colours.
+    // All the same neutral colour, except the ones that carry the mutation.
+    // They run from the bottom of the parent's square to the top of the
+    // child's, under the squares (where a generation takes two lines, a line
+    // crossing the parents' second line disappears behind it rather than over
+    // a shape). A line that carries the mutation is gold and a little
+    // thicker: the mutation's own path through the generations.
+    // Only between rows that really are parent and offspring — not across the
+    // gap where generations are hidden.
+    function drawKinLines() {
+      if (!game) return;
+      const box = gameBoard.getBoundingClientRect();
+      if (box.width < 8) return;                 // room hidden: drawn on opening
+      const NS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('class', 'fg-lines');
+      svg.setAttribute('width', box.width);
+      svg.setAttribute('height', box.height);
+      svg.setAttribute('aria-hidden', 'true');
+      const tilesOf = (g) => {
+        const r = gameBoard.querySelector('.fg-gen[data-g="' + g + '"] .fg-row');
+        return r ? [...r.children] : null;
+      };
+      game.rows.forEach((row, g) => {
+        if (!row.par) return;
+        const kids = tilesOf(g), parents = tilesOf(g - 1);
+        if (!kids || !parents) return;
+        row.par.forEach((j, i) => {
+          const a = parents[j].getBoundingClientRect(), b = kids[i].getBoundingClientRect();
+          const x1 = a.left + a.width / 2 - box.left, y1 = a.bottom - box.top - 1;
+          const x2 = b.left + b.width / 2 - box.left, y2 = b.top - box.top + 1;
+          const ln = document.createElementNS(NS, 'line');
+          ln.setAttribute('x1', x1.toFixed(1)); ln.setAttribute('y1', y1.toFixed(1));
+          ln.setAttribute('x2', x2.toFixed(1)); ln.setAttribute('y2', y2.toFixed(1));
+          if (row.c[i]) ln.setAttribute('class', 'mut');
+          svg.appendChild(ln);
+        });
+      });
+      gameBoard.insertBefore(svg, gameBoard.firstChild);
+    }
+
+    function renderGame() {
+      if (!game) return;
+      const rows = game.rows, n = rows[0].c.length;
+      const imgs = gameImages(), shape = gameShape(n);
+      let html = '';
+      rows.forEach((row, g) => {
+        const hidden = rows.length > GAME_ROWS_SHOWN && g > 0 && g < rows.length - (GAME_ROWS_SHOWN - 1);
+        if (!hidden) html += rowHtml(row, g, imgs, shape);
+        else if (g === 1) html += '<p class="fg-skip">' + T('fate.game.skip', '⋯ generations G1 to G{to} are not shown ⋯',
+          { to: rows.length - GAME_ROWS_SHOWN }) + '</p>';
+      });
+      gameBoard.innerHTML = html;
+      drawKinLines();
+
+      const g = rows.length - 1, last = rows[g], k = count(last.c);
+      gameBoard.setAttribute('aria-label', T('fate.game.aria',
+        'A population of {n} individuals, generation {g}: {k} carry the mutation.', { n, g, k }));
+
+      const out = [];
+      if (!mutant) {
+        out.push('<p>' + T('fate.game.needMut', 'First press <strong>Mutate</strong> in step 1: this game follows that mutation.') + '</p>');
+      } else {
+        out.push('<p class="big">' + T('fate.game.gen', 'Generation {g} · with the mutation: {k} of {n}', { g, k, n }) + '</p>');
+        if (g > 0) {
+          const none = rows[g - 1].kids.filter(x => !x).length;
+          out.push('<p>' + T('fate.game.none2', 'No offspring in generation {p}: <strong>{none} of {n}</strong> individuals — the faded ones. None of them was any less fit than the rest.', { p: g - 1, none, n }) + '</p>');
+        }
+        const fams = families(last);
+        if (k === n) {
+          out.push('<p class="alert">' + T('fate.game.fixed', 'Every individual carries the mutation now: it is fixed. It was never fitter than the ancestral allele — it was simply sampled, generation after generation, by chance.') + '</p>');
+          out.push('<p>' + T('fate.game.endMut', 'One colour is left, the mutant’s: the whole population descends from it (outlined in G0). It had a chance of <strong>1/{n}</strong> of becoming the common ancestor, the same as every other individual of G0. Press <em>Start again</em> for a new game.', { n }) + '</p>');
+        } else if (k === 0 && fams === 1) {
+          out.push('<p class="alert">' + T('fate.game.endOther', 'One colour is left: the whole population descends from a single individual of G0, the one outlined — and it was not the mutant.') + '</p>');
+          out.push('<p>' + T('fate.game.endWhy', 'One of the {n} had to become the common ancestor, and with no selection each had the same chance: <strong>1/{n}</strong>. The mutation is carried by one lineage only, so it is fixed exactly when that lineage is the one left. Press <em>Start again</em> for a new game.', { n }) + '</p>');
+        } else if (k === 0) {
+          out.push('<p class="alert">' + T('fate.game.lost2', 'The mutation is gone, and it cannot come back. The colours have not finished, though: go on to see which lineage ends up as everybody’s.') + '</p>');
+        }
+        if (g > 0 && fams > 1) {
+          out.push('<p class="soft">' + T('fate.game.families', 'Colours left: <strong>{f} of {n}</strong>. Each colour is the lineage of one individual of G0; a colour that is gone does not come back either.', { f: fams, n }) + '</p>');
+        }
+        if (g > 1) {
+          // Up to the generation where the mutation was lost or fixed: after
+          // that the line would only repeat 0 (or N) for dozens of generations.
+          const h = [];
+          for (const r of rows) { const x = count(r.c); h.push(x); if (x === 0 || x === n) break; }
+          out.push('<p class="soft">' + T('fate.game.hist', 'With the mutation, generation by generation: {h}', { h: h.join(' → ') }) + '</p>');
+        }
+        const e = ends[n];
+        if (e) {
+          out.push('<p class="soft">' + T('fate.game.ends',
+            'Games played to the last colour with <var>N</var> = {n}: the mutant’s colour was the one left in <strong>{w} of {t}</strong>. Over many games the share approaches 1/{n}.',
+            { n, w: e.wins, t: e.tries }) + '</p>');
+        }
+        if (firstTries) {
+          out.push('<p class="soft">' + T('fate.game.tally',
+            'Your tries so far: the mutant had no offspring at all in its very first generation in <strong>{lost} out of {tries}</strong>. Over many tries the share approaches (1 − 1/<var>N</var>)<sup><var>N</var></sup> ≈ 1/e ≈ 0.37.',
+            { lost: firstLosses, tries: firstTries }) + '</p>');
+        }
+      }
+      gameStats.innerHTML = out.join('');
+
+      const over = !mutant || families(last) === 1;
+      gameBtn.disabled = over || !!runTimer;
+      gameRun.disabled = over;
+      gameRun.textContent = runTimer
+        ? T('fate.pause', '⏸ Pause')
+        : T('fate.game.run', '⏩ To the last colour');
+      gameBtn.textContent = g === 0
+        ? T('fate.game.draw', '🎲 Draw the parents')
+        : T('fate.game.next', '➜ Next generation');
+    }
+
+
+    // ---------------------------------------------------------------- flow
+
     function newMutation() {
       stopPlaying();
       mutant = mutate(ancestor, mutSigmaFrac, currentShape);
@@ -518,6 +809,8 @@
       statusLine.textContent = T('fate.statusMut', 'mutation created — ready to simulate');
       setPanelStats();
       redrawAll();
+      tileImgs = null;
+      newGame();
     }
 
     // The ancestor is the caller's to choose. Opening the room and picking a
@@ -539,6 +832,8 @@
       statusLine.textContent = T('fate.statusIdle', 'no mutation yet');
       setPanelStats();
       redrawAll();
+      tileImgs = null;
+      newGame();
     }
 
     // --------------------------------------------------------------- wiring
@@ -580,12 +875,17 @@
       }
       setPanelStats();
       redrawAll();
+      newGame();
     });
 
-    window.addEventListener('resize', () => { clearSprites(); redrawAll(); });
+    gameBtn.addEventListener('click', stepGame);
+    gameReset.addEventListener('click', newGame);
+    gameRun.addEventListener('click', toggleRun);
+
+    window.addEventListener('resize', () => { clearSprites(); redrawAll(); renderGame(); });
     document.addEventListener('lab:tabchange', (e) => {
-      if (e.detail.tabId !== 'fate') stopPlaying();
-      else { clearSprites(); requestAnimationFrame(redrawAll); }
+      if (e.detail.tabId !== 'fate') { stopPlaying(); if (runTimer) { stopRun(); renderGame(); } }
+      else { clearSprites(); requestAnimationFrame(() => { redrawAll(); renderGame(); }); }
     });
 
     resetRoom(freshAncestor(currentShape));
