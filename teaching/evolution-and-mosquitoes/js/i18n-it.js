@@ -133,7 +133,7 @@
     'outro.open': '<a href="#" onclick="switchTab(\'intro\'); window.scrollTo(0,0); return false;">← Si torna all’Introduzione</a>',
 
     // ---------- room titles ----------
-    'readme.title': 'Evoluzione e zanzare',
+    'readme.title': 'Perché esistono le zanzare?',
     'copying.title': 'La Stanza della Copia',
     'branching.title': 'La Stanza della Ramificazione',
     'fate.title': 'La Stanza del Destino',
@@ -143,7 +143,7 @@
 
     // ---------- README ----------
     'readme.sub': 'Benvenuti — si comincia da qui.',
-    'readme.p': 'Benvenuti in Evoluzione e zanzare. Qui si possono far girare simulazioni e guardare l’evoluzione mentre accade: non c’è niente da calcolare, solo cose da provare e da osservare.',
+    'readme.p': 'Qui si possono far girare simulazioni e guardare l’evoluzione mentre accade: non c’è niente da calcolare, solo cose da provare e da osservare.',
     'readme.hwhy': 'Perché le zanzare?',
     'readme.why': 'Ogni stanza qui segue una zanzara. Spesso ci si chiede a che cosa <em>servano</em> le zanzare. La risposta dell’evoluzione è: a niente. Nessun essere vivente esiste per fare un lavoro. Le zanzare ci sono perché, in milioni di anni, tre cose del tutto ordinarie hanno trasformato alcuni insetti antichi nelle zanzare che conosciamo oggi: le <strong>mutazioni</strong> (errori di copiatura, che sono casuali), il <strong>caso</strong> (quali di quegli errori sono stati trasmessi, per pura fortuna) e l’<strong>opportunità</strong> (cibo che c’era e poteva essere usato — il nettare di un fiore, il succo di un frutto, il sangue di un animale).',
     'readme.why2': 'Le stanze permettono di guardare ciascuna di queste tre cose all’opera, una alla volta, e poi tutte insieme. Alla fine dovrebbe essere chiaro perché la lunga proboscide di una zanzara non è lì <em>per</em> fare qualcosa: è semplicemente quello che è rimasto dopo che mutazioni, fortuna e una fonte di cibo hanno fatto il loro lavoro.',

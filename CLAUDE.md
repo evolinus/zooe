@@ -183,7 +183,7 @@ Each carries `sitemap: false` so only the real page of each app is advertised.
 Don't delete them, and don't let a re-copy of an app overwrite `main.html`.
 
 **A third app, Evolution and Mosquitoes, is here but unlisted.**
-`teaching/evolution-and-mosquitoes/` is the mosquito edition of the junior
+`teaching/evolution-and-mosquitoes/` (titled *Why do mosquitoes exist?*) is the mosquito edition of the junior
 labs (ages 14–17), with an Italian lecture that runs the rooms live inside its
 slides (`presentazione/lezione.html`, `?parte=mutazione|deriva|selezione` for
 its three lessons), the lecture's PDF guides and the `.pptx`, all linked from
