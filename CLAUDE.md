@@ -182,6 +182,29 @@ half of it by habit.
 Each carries `sitemap: false` so only the real page of each app is advertised.
 Don't delete them, and don't let a re-copy of an app overwrite `main.html`.
 
+**A third app, Evolution and Mosquitoes, is here but unlisted.**
+`teaching/evolution-and-mosquitoes/` is the mosquito edition of the junior
+labs (ages 14–17), with an Italian lecture that runs the rooms live inside its
+slides (`presentazione/lezione.html`, `?parte=mutazione|deriva|selezione` for
+its three lessons), the lecture's PDF guides and the `.pptx`, all linked from
+the app's own README tab. Nothing on the site links to it yet, on purpose.
+Two things keep it unlisted: a `sitemap: false` default for the folder in
+`_config.yaml`, and a `robots` noindex in `index.html` and
+`presentazione/lezione.html`. When it is announced, remove both and add it to
+the teaching page. It has no analytics or consent banner, unlike the other two.
+
+Unlike the other two it is still developed in its own repo,
+`evolution_and_mosquitoes`, and copied here. To refresh the copy, from that
+repo's root:
+
+```bash
+rsync -a --exclude .DS_Store index.html js img audio ../zooe/teaching/evolution-and-mosquitoes/
+rsync -a --exclude .DS_Store presentazione/lezione.html presentazione/lezione presentazione/guide presentazione/zanzare-lezione.pptx ../zooe/teaching/evolution-and-mosquitoes/presentazione/
+```
+
+That overwrites the two noindex tags, so put them back while the app is
+unlisted (`git diff` shows them going).
+
 The homepage depends on Evolutionary Laboratories. `_scripts/fr-sim.js` draws
 the background branching animation using
 `teaching/evolutionary-laboratories/js/shapes-engine.js`, loaded by

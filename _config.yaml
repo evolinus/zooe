@@ -44,6 +44,14 @@ defaults:
       path: "google5268eb9fa20642e4.html"
     values:
       sitemap: false
+  # Evolution and Mosquitoes is on the site but UNLISTED for now: nothing links
+  # to it, and this keeps every file in its folder (the pages and the PDF
+  # guides alike) out of the generated sitemap. Its two pages also carry a
+  # robots noindex. Remove both when it is linked from the teaching page.
+  - scope:
+      path: "teaching/evolution-and-mosquitoes"
+    values:
+      sitemap: false
   # Both laboratory apps are public and linked from the teaching page, so they
   # belong in the sitemap and are left to jekyll-sitemap, which lists static
   # .html files as well as pages. The two redirect stubs that hold their former
